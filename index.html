@@ -3,16 +3,923 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MindCare</title>
-    <link rel="canonical" href="https://sites.google.com/view/mindcaremobile/home" />
-    <meta http-equiv="refresh" content="0; url=https://sites.google.com/view/mindcaremobile/home" />
-    <script>
-      location.replace('https://sites.google.com/view/mindcaremobile/home');
-    </script>
+    <title>MindCare for Android — calm, clarity, and modern well-being</title>
+    <meta
+      name="description"
+      content="MindCare is your daily companion for emotional balance — mood tracking, guided meditation, and gentle stress support for Android."
+    />
+    <meta name="theme-color" content="#0a1c2b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #07131f;
+        --mint: #2ec4a2;
+        --mint-soft: #9aefd6;
+        --deep: #0a1c2b;
+        --text: #eef8f4;
+        --muted: rgba(238, 248, 244, 0.68);
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-ui: 'Sora', system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-ui);
+        color: var(--text);
+        background: var(--deep);
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background:
+          radial-gradient(90% 60% at 70% -10%, rgba(46, 196, 162, 0.34), transparent 55%),
+          radial-gradient(70% 50% at 10% 90%, rgba(61, 214, 176, 0.14), transparent 50%),
+          linear-gradient(165deg, #0a1c2b 0%, #123447 45%, #0c2434 75%, #07131f 100%);
+      }
+
+      .grain {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.05;
+        pointer-events: none;
+        background-image: radial-gradient(circle at 1px 1px, #fff 1px, transparent 0);
+        background-size: 22px 22px;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      header.nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 0;
+        animation: rise 0.8s ease both;
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--mint-soft);
+      }
+
+      .hero {
+        min-height: calc(100svh - 5rem);
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.5rem;
+        align-items: center;
+        padding: 1rem 0 3rem;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--mint-soft);
+        margin-bottom: 1rem;
+        animation: rise 0.9s ease both;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 5.5vw, 4rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        margin: 0 0 1rem;
+        font-weight: 700;
+        animation: rise 1s ease both;
+      }
+
+      h1 span {
+        color: var(--mint-soft);
+      }
+
+      .lede {
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        color: var(--muted);
+        max-width: 34rem;
+        margin: 0 0 1.75rem;
+        animation: rise 1.1s ease both;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        animation: rise 1.2s ease both;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        padding: 0.9rem 1.35rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #3dd6b0, #1fa889);
+        color: #06241c;
+        box-shadow: 0 12px 30px rgba(46, 196, 162, 0.28);
+      }
+
+      .btn-ghost {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+      }
+
+      .phone-stage {
+        display: flex;
+        justify-content: center;
+        animation: float-in 1.2s ease both;
+      }
+
+      .phone {
+        width: min(320px, 78vw);
+        aspect-ratio: 9 / 19.5;
+        border-radius: 2.4rem;
+        padding: 0.55rem;
+        background: linear-gradient(160deg, #2a3b4c, #0c141d 55%, #05090e);
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.45),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+        position: relative;
+        animation: float 7s ease-in-out infinite;
+      }
+
+      .phone-screen {
+        height: 100%;
+        border-radius: 2rem;
+        overflow: hidden;
+        background: #0f172a;
+        position: relative;
+        font-family: var(--font-ui);
+      }
+
+      .notch {
+        position: absolute;
+        top: 0.45rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 36%;
+        height: 1rem;
+        background: #020617;
+        border-radius: 999px;
+        z-index: 3;
+      }
+
+      .app-home {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      .status {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0.95rem 0;
+        font-size: 0.62rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .phone-header {
+        background: linear-gradient(145deg, #34d399, #10b981 48%, #059669);
+        border-bottom-left-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+        padding: 0 0 0.85rem;
+        flex-shrink: 0;
+      }
+
+      .phone-header h2 {
+        margin: 0.65rem 0.95rem 0.2rem;
+        font-size: 1.05rem;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .phone-header p {
+        margin: 0 0.95rem;
+        font-size: 0.62rem;
+        opacity: 0.92;
+        font-weight: 500;
+      }
+
+      .home-scroll {
+        flex: 1;
+        overflow: hidden;
+        padding: 0.65rem 0.7rem 2.6rem;
+        background: #0f172a;
+      }
+
+      .section-label {
+        margin: 0 0 0.45rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.45rem;
+      }
+
+      .tile {
+        background: #1e293b;
+        border-radius: 0.75rem;
+        padding: 0.55rem 0.4rem 0.5rem;
+        text-align: center;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      .tile .icon {
+        width: 1.85rem;
+        height: 1.85rem;
+        border-radius: 0.55rem;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 0.35rem;
+        font-size: 0.85rem;
+        color: #fff;
+      }
+
+      .tile strong {
+        display: block;
+        font-size: 0.58rem;
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1.2;
+      }
+
+      .tile span {
+        display: block;
+        font-size: 0.48rem;
+        color: #94a3b8;
+        margin-top: 0.12rem;
+        line-height: 1.2;
+      }
+
+      .rec-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0.75rem 0 0.4rem;
+      }
+
+      .rec-head .section-label {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .match {
+        font-size: 0.5rem;
+        font-weight: 700;
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.18);
+        padding: 0.18rem 0.4rem;
+        border-radius: 999px;
+      }
+
+      .rec-card {
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-radius: 0.75rem;
+        padding: 0.55rem 0.65rem;
+        color: #fff;
+      }
+
+      .rec-card .reason {
+        font-size: 0.5rem;
+        opacity: 0.9;
+        font-weight: 600;
+        margin: 0 0 0.15rem;
+      }
+
+      .rec-card .desc {
+        font-size: 0.62rem;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      .crisis-fab {
+        position: absolute;
+        right: 0.55rem;
+        bottom: 0.55rem;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: #ef4444;
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.4rem 0.65rem;
+        font-size: 0.52rem;
+        font-weight: 700;
+        box-shadow: 0 8px 18px rgba(239, 68, 68, 0.4);
+      }
+
+      .benefits {
+        padding: 0.5rem 0 1rem;
+      }
+
+      .benefits-inner {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.5rem;
+        background: rgba(19, 37, 54, 0.55);
+        padding: 1.75rem 1.5rem;
+      }
+
+      .benefits h3 {
+        font-family: var(--font-display);
+        font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+        margin: 0 0 1.25rem;
+        letter-spacing: -0.02em;
+        text-align: center;
+      }
+
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
+
+      .benefit {
+        text-align: center;
+        padding: 0.5rem;
+      }
+
+      .benefit .dot {
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: var(--mint-soft);
+        margin: 0 auto 0.75rem;
+      }
+
+      .benefit p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .section {
+        padding: 4rem 0 1.5rem;
+      }
+
+      .section-head {
+        max-width: 36rem;
+        margin: 0 0 2rem;
+      }
+
+      .section h3 {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+        margin: 0 0 0.6rem;
+        letter-spacing: -0.02em;
+      }
+
+      .section .intro {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .feature {
+        background: rgba(19, 37, 54, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.25rem;
+        padding: 1.5rem 1.35rem;
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease;
+      }
+
+      .feature:hover {
+        transform: translateY(-4px);
+        border-color: rgba(46, 196, 162, 0.35);
+      }
+
+      .feature .mark {
+        color: var(--mint-soft);
+        font-size: 1.2rem;
+        margin-bottom: 0.7rem;
+      }
+
+      .feature h4 {
+        margin: 0 0 0.45rem;
+        font-size: 1.1rem;
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+      }
+
+      .feature .lead {
+        margin: 0 0 0.65rem;
+        color: var(--text);
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .quotes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .quote {
+        background: rgba(19, 37, 54, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.25rem;
+        padding: 1.5rem 1.35rem;
+      }
+
+      .quote p {
+        margin: 0 0 1rem;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+
+      .quote cite {
+        font-style: normal;
+        color: var(--mint-soft);
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 0.85rem;
+        max-width: 44rem;
+      }
+
+      details.faq {
+        background: rgba(19, 37, 54, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1rem;
+        padding: 1rem 1.15rem;
+      }
+
+      details.faq summary {
+        cursor: pointer;
+        font-weight: 600;
+        list-style: none;
+      }
+
+      details.faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.faq summary::after {
+        content: '+';
+        float: right;
+        color: var(--mint-soft);
+        font-weight: 500;
+      }
+
+      details.faq[open] summary::after {
+        content: '–';
+      }
+
+      details.faq p {
+        margin: 0.75rem 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .cta-band {
+        margin: 2.5rem 0 1rem;
+        padding: 2rem 1.75rem;
+        border-radius: 1.5rem;
+        background: linear-gradient(120deg, rgba(22, 54, 40, 0.8), rgba(18, 42, 56, 0.8));
+        border: 1px solid rgba(46, 196, 162, 0.25);
+        text-align: center;
+      }
+
+      .cta-band h3 {
+        margin: 0 0 0.5rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+        letter-spacing: -0.02em;
+      }
+
+      .cta-band p {
+        margin: 0 auto 1.35rem;
+        color: var(--muted);
+        max-width: 32rem;
+      }
+
+      .cta-band .cta-row {
+        justify-content: center;
+        animation: none;
+      }
+
+      footer {
+        padding: 2.5rem 0 3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: 2rem;
+      }
+
+      footer .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      footer .links {
+        display: flex;
+        gap: 1.1rem;
+      }
+
+      footer a {
+        color: var(--mint-soft);
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes float-in {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @media (max-width: 880px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          padding-top: 1.5rem;
+        }
+
+        .phone-stage {
+          order: -1;
+        }
+
+        .benefit-grid,
+        .features,
+        .quotes {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links .hide-sm {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <p>
-      <a href="https://sites.google.com/view/mindcaremobile/home">MindCare</a>
-    </p>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">MindCare</div>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a class="hide-sm" href="#stories">Stories</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="mailto:mindcare.support@gmail.com">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">MindCare for Android</p>
+          <h1>A considered space for <span>calm</span>, clarity, and modern well-being</h1>
+          <p class="lede">
+            MindCare is your daily companion for emotional balance, crafted with quiet elegance
+            through mood tracking, guided meditation, and gentle stress support.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://play.google.com/store/apps/details?id=com.mindcare.app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download on Android
+            </a>
+            <a class="btn btn-ghost" href="#features">Learn more</a>
+          </div>
+        </div>
+
+        <div class="phone-stage" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="notch"></div>
+              <div class="app-home">
+                <div class="phone-header">
+                  <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+                  <h2>Good Morning, Friend</h2>
+                  <p>Take care of your mental health today</p>
+                </div>
+                <div class="home-scroll">
+                  <p class="section-label">Quick Actions</p>
+                  <div class="actions">
+                    <div class="tile">
+                      <div class="icon" style="background: #6366f1">💬</div>
+                      <strong>AI Support</strong>
+                      <span>Wellness support chat</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #f59e0b">🫁</div>
+                      <strong>Breathing</strong>
+                      <span>Guided exercises</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #10b981">🧘</div>
+                      <strong>Quick Meditation</strong>
+                      <span>5 min stress relief</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #ef4444">🙂</div>
+                      <strong>Track Mood</strong>
+                      <span>How are you feeling?</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #8b5cf6">📚</div>
+                      <strong>Resources</strong>
+                      <span>Mental health articles</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #6366f1">👤</div>
+                      <strong>Profile</strong>
+                      <span>Edit Profile</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #f59e0b">🏆</div>
+                      <strong>Challenges</strong>
+                      <span>Daily challenges</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #6366f1">📊</div>
+                      <strong>Analytics</strong>
+                      <span>Deep insights</span>
+                    </div>
+                    <div class="tile">
+                      <div class="icon" style="background: #10b981">💗</div>
+                      <strong>Health</strong>
+                      <span>Holistic dashboard</span>
+                    </div>
+                  </div>
+                  <div class="rec-head">
+                    <p class="section-label"><span>✨</span> AI Recommendations</p>
+                    <span class="match">75% match</span>
+                  </div>
+                  <div class="rec-card">
+                    <p class="reason">Based on your activity</p>
+                    <p class="desc">Take a moment to center yourself</p>
+                  </div>
+                </div>
+                <div class="crisis-fab"><span>🛡️</span> Crisis Support</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Benefits">
+        <div class="benefits-inner">
+          <h3>Designed for everyday wellness</h3>
+          <div class="benefit-grid">
+            <div class="benefit">
+              <div class="dot" aria-hidden="true"></div>
+              <p>Build a consistent self-care ritual</p>
+            </div>
+            <div class="benefit">
+              <div class="dot" aria-hidden="true"></div>
+              <p>Notice patterns with clarity</p>
+            </div>
+            <div class="benefit">
+              <div class="dot" aria-hidden="true"></div>
+              <p>Reset with guided calm</p>
+            </div>
+            <div class="benefit">
+              <div class="dot" aria-hidden="true"></div>
+              <p>Move through stress with more ease</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-head">
+          <h3>Tools that fit real life</h3>
+          <p class="intro">Subtle daily support — without clutter, accounts, or pressure.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="mark">♡</div>
+            <h4>Mood Tracking</h4>
+            <p class="lead">Know your emotional rhythm, without overthinking.</p>
+            <p>
+              Log how you feel with subtle daily check-ins and discover thoughtful insights over
+              time.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="mark">◎</div>
+            <h4>Guided Meditation</h4>
+            <p class="lead">Return to stillness, one session at a time.</p>
+            <p>
+              Calming guided practices help you slow down, breathe, and refocus, made for real
+              life.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="mark">✦</div>
+            <h4>Stress Support</h4>
+            <p class="lead">Gentle tools for moments that feel heavy.</p>
+            <p>
+              Access simple, soothing support to help you reset, breathe, and regain composure.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="stories">
+        <div class="section-head">
+          <h3>Quiet moments, shared</h3>
+          <p class="intro">What people notice when MindCare becomes part of the day.</p>
+        </div>
+        <div class="quotes">
+          <blockquote class="quote">
+            <p>“MindCare feels like a quiet ritual I actually look forward to.”</p>
+            <cite>Sofia</cite>
+          </blockquote>
+          <blockquote class="quote">
+            <p>
+              “The mood tracking is simple, and the meditation sessions are genuinely calming.”
+            </p>
+            <cite>Daniel</cite>
+          </blockquote>
+          <blockquote class="quote">
+            <p>
+              “It’s elegant, easy to use, and helps me feel more balanced day to day.”
+            </p>
+            <cite>Maya</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section-head">
+          <h3>FAQ</h3>
+          <p class="intro">A few things people often ask before downloading.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Is MindCare for everyone?</summary>
+            <p>
+              MindCare is designed for anyone who wants a more mindful approach to emotional
+              well-being. It’s a supportive tool for daily reflection and calm routines.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>How often should I use it?</summary>
+            <p>
+              Many people enjoy using MindCare once a day for mood tracking, plus a short
+              meditation whenever they need a reset. Consistency matters more than frequency.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>Does it work offline?</summary>
+            <p>
+              Yes. Mood tracking, meditation, breathing, and on-device support are built to work
+              without an internet connection. Your wellness data stays on your phone.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-label="Download">
+        <h3>A more graceful way to care for your mind</h3>
+        <p>Download MindCare for Android and begin your calm, one moment at a time.</p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://play.google.com/store/apps/details?id=com.mindcare.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download on Android
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="row">
+          <div>
+            <strong style="color: var(--text)">MindCare</strong>
+            · for Android
+          </div>
+          <div class="links">
+            <a href="https://simasjonelis.github.io/mindcare-legal/">Privacy</a>
+            <a
+              href="https://raw.githubusercontent.com/simasjonelis/CalmDown/master/docs/legal/TERMS.md"
+              >Terms</a
+            >
+            <a href="mailto:mindcare.support@gmail.com">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>
